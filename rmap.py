@@ -4,6 +4,7 @@
 地理底图数据：Natural Earth（公有领域，naturalearthdata.com），构建时从 ../ne/*.geojson 读取并裁剪简化。
 投影：等距圆柱，经度按图幅中纬度余弦修正（与旧示意图相同）。"""
 import json, math, os, html as _h
+from pathlib import Path
 # t91: real_html emits source switcher + data-rm for lazy Leaflet
 NE = os.environ.get("NE_DIR", "/workspace/ne")
 PAL = {"gold":"#e9b949","blue":"#3b8fd9","green":"#2fa36b","purple":"#8b5cf6","red":"#e0573e","orange":"#f08a24","teal":"#14a3a3","pink":"#d6457a","gray":"#7c8796"}
@@ -190,7 +191,8 @@ def real_svg(spec, W=1000, fs=None):
     # 比例尺 + 指北针 + 出处
     o.append(f'<g transform="translate(18,{H - 18})"><rect x="-8" y="-24" width="{bl + 70:.0f}" height="34" rx="8" fill="#fffaf0" opacity=".8"/><path d="M0,0H{bl:.0f}" stroke="#2a2118" stroke-width="3"/><path d="M0,-6V4M{bl:.0f},-6V4" stroke="#2a2118" stroke-width="2"/><text x="{bl + 8:.0f}" y="4" font-size="14" fill="#2a2118">{nice} km</text></g>')
     o.append(f'<g transform="translate({W - 29},34)"><circle r="20" fill="#fffaf0" opacity=".85"/><path d="M0,-15L6,6L0,2L-6,6z" fill="#c0392b"/><text y="15" text-anchor="middle" font-size="11" font-weight="800" fill="#2a2118">N</text></g>')
-    o.append(f'<text x="{cred[0]:.0f}" y="{cred[1]:.0f}" text-anchor="{cred[2]}" font-size="12" fill="#3d4a57" {halo.replace("stroke-width=\"4\"", "stroke-width=\"3\"")}>Natural Earth 底图 · 等距圆柱投影 · 本站绘制</text>')
+    credit_halo = halo.replace('stroke-width="4"', 'stroke-width="3"')
+    o.append(f'<text x="{cred[0]:.0f}" y="{cred[1]:.0f}" text-anchor="{cred[2]}" font-size="12" fill="#3d4a57" {credit_halo}>Natural Earth 底图 · 等距圆柱投影 · 本站绘制</text>')
     if pad:
         o.append('</g>')
     o.append('</svg>')
@@ -298,12 +300,27 @@ def new_concept(spec):
     if steps: st = '<ol class="msteps">' + "".join(f'<li style="--c:{PAL[c]}"><b>{_h.escape(y)}</b> {_h.escape(t)}</li>' for y, t, c in steps) + '</ol>'
     return f'<figure class="map in cmap">{concept_svg(spec)}<figcaption>{_h.escape(spec["title"])}（概念图：按经纬度投影的城市位置，不绘海岸线；编号与真实地图、下方列表一致；箭头为示意方向）</figcaption></figure>{st}'
 def build(spec, outdir, ver, concept_html=None):
-    svg, W, H, hs = real_svg(spec)
-    for m in spec["markers"]: m.pop("_nolab", None)
-    svgm, Wm, Hm, hsm = real_svg(spec, 520, 16)
-    for m in spec["markers"]: m.pop("_nolab", None)
-    os.makedirs(outdir, exist_ok=True)
-    open(os.path.join(outdir, spec["id"] + ".svg"), "w").write(svg)
-    open(os.path.join(outdir, spec["id"] + "-m.svg"), "w").write(svgm)
+    directory = Path(outdir)
+    def layer(width, suffix, font_size=None):
+        destination = directory / (spec["id"] + suffix + ".svg")
+        if os.environ.get("NE_DIR") or not destination.exists():
+            svg, w, h, hotspots = real_svg(spec, width, font_size)
+            for marker in spec["markers"]:
+                marker.pop("_nolab", None)
+            directory.mkdir(parents=True, exist_ok=True)
+            destination.write_text(svg, encoding="utf-8")
+            return w, h, hotspots
+        # Saved maps use the same projection and spacing as real_svg.
+        projection, _, _, height = proj(spec["bbox"], width)
+        pad = 24 if width <= 520 else 0
+        w, h = width + 2 * pad, height + 2 * pad
+        positions = spread(spec["markers"], projection, 13, 11)
+        hotspots = []
+        for marker in spec["markers"]:
+            x, y, _ = positions[marker["k"]]
+            hotspots.append((marker, ((x + pad) / w * 100, (y + pad) / h * 100)))
+        return w, h, hotspots
+    W, H, hs = layer(1000, "")
+    Wm, Hm, hsm = layer(520, "-m", 16)
     c = concept_html if concept_html is not None else new_concept(spec)
     return pair(spec["id"], c, real_html(spec, W, H, hs, ver, hsm, (Wm, Hm)), spec["title"])

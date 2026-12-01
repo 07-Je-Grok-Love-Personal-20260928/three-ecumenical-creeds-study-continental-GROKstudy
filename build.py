@@ -500,7 +500,7 @@ def index_body():
     return hero+prog+guide
 BODY["index"]=index_body()
 CUR["f"]="index.html"
-import notes,trim,t87
+import notes,trim,t87,t121
 QF=json.load(open("data/qfix.json",encoding="utf-8")); QHIT={}
 DEEP={"bible","apostles","nicene","athanasian","compare","westminster","memory"}
 MKS={};CUT={}
@@ -514,7 +514,9 @@ for k,f,_,_ in PAGES:
     out=t87.post(out,fold=k in {"creeds","hc","bc","dort"})
     out,_ny=t87.extras(out,k,"tec")
     import t89; out,_nm=t89.apply(out,k,"tec")
+    out=t121.apply(out,k,V)
     open(f,"w",encoding="utf-8").write(out)
+t121.clean_pages(V)
 trim.check()
 _miss=[x for x in QF if x not in QHIT]
 assert not _miss, f"qfix 短语未出现：{_miss[:5]}"

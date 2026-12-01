@@ -37,5 +37,7 @@ def mapsvg(id, title, pts, routes=(), hl=(), bbox=(-1,14,46,54), W=1040, off=Non
         ox,oy,an = off.get(n,(14,6,'start'))
         lab = n.replace("（杜内克）","").replace("(诺伊施塔特)","") if False else n
         s += f'<g class="pt{" hl" if big else ""}"><circle cx="{x:.0f}" cy="{y:.0f}" r="{11 if big else 7}"/><text x="{x+ox:.0f}" y="{y+oy:.0f}" text-anchor="{an}">{lab}</text></g>'
-    s += f'</svg><figcaption>{title}（示意图：按经纬度投影，不绘海岸线与国界{'，莱茵河为示意折线' if rhine else ''}{'；金色虚线为叙事路线，不代表精确行程' if routes else ''}）{cap}</figcaption></figure>'
+    river_note = '，莱茵河为示意折线' if rhine else ''
+    route_note = '；金色虚线为叙事路线，不代表精确行程' if routes else ''
+    s += f'</svg><figcaption>{title}（示意图：按经纬度投影，不绘海岸线与国界{river_note}{route_note}）{cap}</figcaption></figure>'
     return s

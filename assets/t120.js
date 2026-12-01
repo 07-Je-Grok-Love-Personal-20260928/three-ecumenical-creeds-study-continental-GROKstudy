@@ -1,16 +1,3 @@
-/* t120: programmatic scrollTo is instant so huge pages do not stay mid-smooth-scroll
-   (CSS scroll-behavior:smooth still applies to in-page hash links). */
-(function(){
-  var st=window.scrollTo;
-  window.scrollTo=function(a,b){
-    if(typeof a==='number') return st.call(window,{left:a||0,top:b||0,behavior:'auto'});
-    if(a&&typeof a==='object'&&!a.behavior){
-      var o={}; for(var k in a) o[k]=a[k]; o.behavior='auto';
-      return st.call(window,o);
-    }
-    return st.call(window,a,b);
-  };
-})();
 /* t120: hide the bottom-right dock on scroll-down; reshow on scroll-up or after 1.2s idle. */
 (function(){
   var d=document, w=window;
@@ -65,20 +52,6 @@
   }
 })();
 
-/* t120: do not let lazy maps/sections leave a residual scroll when the user is at the top */
-(function(){
-  var w=window;
-  function nearTop(){return (w.scrollY||document.documentElement.scrollTop||0)<48}
-  function pin(){ if(nearTop()){ try{ w.scrollTo(0,0);}catch(e){} } }
-  w.addEventListener('load', function(){ requestAnimationFrame(function(){ requestAnimationFrame(pin); }); }, {once:true});
-  if('ResizeObserver' in w){
-    var ro=new ResizeObserver(function(){ if(nearTop()) pin(); });
-    document.addEventListener('DOMContentLoaded', function(){ var m=document.getElementById('main'); if(m) ro.observe(m); }, {once:true});
-  }
-  if('MutationObserver' in w){
-    new MutationObserver(function(){ if(nearTop()) pin(); }).observe(document.body, {attributes:true, attributeFilter:['class']});
-  }
-})();
 
 /* t120: memory-map tab switcher */
 (function(){
@@ -129,25 +102,16 @@
     var g=li.classList.contains('t1')?$('.tg',li):$('.tg2',li)||$('.tg3',li);
     if(g) g.setAttribute('aria-expanded', open?'true':'false');
   }
-  function currentT1(){
-    var a=$('#toc a.on');
-    if(a){var t=a.closest('.t1'); if(t) return t}
-    var c=$('#toc .t1.cur'); if(c) return c;
-    var pg=d.body && d.body.getAttribute('data-page');
-    if(pg){var x=$('#toc .t1[data-page="'+pg+'"]'); if(x) return x}
-    return $('#toc .t1');
-  }
+  var level='page';
   function applyLevel(lv, persist){
+    level=lv;
+    var current=toc.querySelector('.t1.cur');
     $$('#toc .t1').forEach(function(li){
-      if(lv==='1'){ setOpen(li, false); return; }
-      hydrateT1(li);
+      li.classList.toggle('is-focus',li===current);
+      if(lv==='1'||lv==='page'&&li!==current){ setOpen(li, false); return; }
       setOpen(li, true);
-      $$('.t2.has, .t2', li).forEach(function(t2){
-        var has=!!(t2.querySelector('.t3')||t2.classList.contains('has'));
-        if(lv==='2'){ setOpen(t2, false); }
-        else if(lv==='3'){ setOpen(t2, has||true); $$('.t3.has', t2).forEach(function(t3){ setOpen(t3,false); }); }
-        else { setOpen(t2, true); $$('.t3', t2).forEach(function(t3){ setOpen(t3,true); }); }
-      });
+      $$('.t2.has',li).forEach(function(t2){ setOpen(t2,lv==='3'||lv==='all'); });
+      $$('.t3.has',li).forEach(function(t3){ setOpen(t3,lv==='all'); });
     });
     $$('.toclv [data-toclv]', toc).forEach(function(b){
       var on=b.getAttribute('data-toclv')===lv;
@@ -155,24 +119,6 @@
       b.classList.toggle('on', on);
     });
     if(persist!==false){ try{localStorage.setItem('ui.toclv', lv)}catch(e){} }
-    promote(currentT1(), false);
-  }
-  function promote(t1, scrollTree){
-    if(!t1) return;
-    var list=t1.parentElement;
-    $$('#toc .t1').forEach(function(li){
-      li.classList.toggle('is-focus', li===t1);
-      if(li!==t1) setOpen(li, false);
-    });
-    hydrateT1(t1);
-    setOpen(t1, true);
-    if(list && list.firstElementChild!==t1){
-      list.insertBefore(t1, list.firstElementChild);
-    }
-    if(scrollTree!==false){
-      var body=$('.tocbody', toc) || toc;
-      try{ body.scrollTop=0; }catch(e){}
-    }
   }
   function bootChrome(){
     var head=$('.tochead', toc); if(!head) return;
@@ -182,6 +128,7 @@
     box.setAttribute('role','group');
     box.setAttribute('aria-label','目录展开到哪一级');
     box.innerHTML=
+      '<button type="button" class="btn ghost tocctl" data-toclv="page" title="只展开当前页面">本页</button>'+
       '<button type="button" class="btn ghost tocctl" data-toclv="1" title="只显示一级标题">1级</button>'+
       '<button type="button" class="btn ghost tocctl" data-toclv="2" title="展开到二级标题">2级</button>'+
       '<button type="button" class="btn ghost tocctl" data-toclv="3" title="展开到三级标题">3级</button>'+
@@ -212,12 +159,10 @@
       q._t120=1;
       q.addEventListener('input', function(){
         var v=(q.value||'').trim().toLowerCase();
-        $$('#toc .t1').forEach(hydrateT1);
         $$('#toc .t1, #toc .t2, #toc .t3').forEach(function(li){ li.classList.remove('hidden'); });
-        if(!v){ promote(currentT1(), false); return; }
+        if(!v){ applyLevel(level,false); return; }
+        $$('#toc .t1').forEach(hydrateT1);
         $$('#toc .t1, #toc .t2, #toc .t3').forEach(function(li){
-          var a=li.querySelector(':scope > .t1r > a, :scope > a, :scope > .t2r > a, :scope > .t3r > a') || li.querySelector('a');
-          var own=a && (a.textContent||'').toLowerCase().indexOf(v)>=0;
           var sub=[].some.call(li.querySelectorAll('a'), function(x){ return (x.textContent||'').toLowerCase().indexOf(v)>=0; });
           li.classList.toggle('hidden', !sub);
           if(sub) setOpen(li, true);
@@ -227,40 +172,16 @@
     box.addEventListener('click', function(e){
       var b=e.target.closest('[data-toclv]');
       if(!b) return;
+      if(q&&q.value){ q.value=''; q.dispatchEvent(new Event('input')); }
       applyLevel(b.getAttribute('data-toclv'), true);
     });
   }
   bootChrome();
-  var lv='2';
-  try{ var s=localStorage.getItem('ui.toclv'); if(s==='1'||s==='2'||s==='3'||s==='all') lv=s; }catch(e){}
-  setTimeout(function(){
-    applyLevel(lv, false);
-    promote(currentT1(), true);
-  }, 0);
-
-  toc.addEventListener('click', function(e){
-    var tg=e.target.closest('.tg, .tg2, .tg3');
-    if(tg){
-      var t1=tg.closest('.t1');
-      if(t1 && tg.classList.contains('tg') && t1.querySelector(':scope > .t1r .tg')===tg){
-        /* opening a top-level part: bring it to the top */
-        setTimeout(function(){ if(!t1.classList.contains('closed')) promote(t1, true); }, 0);
-      }
-      return;
-    }
-    var a=e.target.closest('#toc .t1r > a');
-    if(a){
-      var t1=a.closest('.t1');
-      if(t1) promote(t1, true);
-    }
-  });
-
-  var last=null;
-  var mo=new MutationObserver(function(){
-    var t=currentT1();
-    if(t && t!==last){ last=t; promote(t, false); }
-  });
-  try{ mo.observe(toc,{subtree:true,attributes:true,attributeFilter:['class']}); }catch(e){}
+  try{
+    var s=localStorage.getItem('ui.toclv');
+    if(['page','1','2','3','all'].indexOf(s)!==-1) level=s;
+  }catch(e){}
+  applyLevel(level,false);
 })();
 
 /* t120: lazy-init heavy viz when it approaches the viewport */

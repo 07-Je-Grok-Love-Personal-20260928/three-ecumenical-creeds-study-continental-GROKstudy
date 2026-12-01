@@ -1,97 +1,25 @@
-/* t102：接近视口或空闲时预绘真实地图图层；目录按层级展开并记住；导航簇改用线型图标 */
+/* Warm the local raster or SVG near the viewport, or when its tab is selected. */
 (function(){
-  var ric=window.requestIdleCallback||function(f){return setTimeout(f,200)};
-  function warm(x){
-    if(!x || x.classList.contains('is-warm')) return;
-    x.classList.add('is-warm');
-    var im=x.querySelector('.mx-r img');
-    if(im){
-      im.loading='eager';
-      if(im.decode) im.decode().catch(function(){});
-    }
-  }
-  function warmAll(){
-    document.querySelectorAll('.mapx').forEach(warm);
+  function warm(map){
+    var image=map && map.querySelector('.mx-r img');
+    if(!image || image.loading==='eager') return;
+    image.loading='eager';
+    if(image.decode) image.decode().catch(function(){});
   }
   if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){
-      es.forEach(function(e){
-        if(!e.isIntersecting) return;
-        io.unobserve(e.target);
-        warm(e.target);
+    var observer=new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(!entry.isIntersecting) return;
+        observer.unobserve(entry.target);
+        warm(entry.target);
       });
-    }, {rootMargin:'2000px 0px'});
-    document.querySelectorAll('.mapx').forEach(function(x){ io.observe(x); });
+    },{rootMargin:'720px 0px'});
+    document.querySelectorAll('.mapx').forEach(function(map){ observer.observe(map); });
   }
-  ric(warmAll, {timeout:800});
-  if(document.readyState==='complete') setTimeout(warmAll, 400);
-  else addEventListener('load', function(){ setTimeout(warmAll, 400); });
-})();
-
-/* 目录：一级 / 到二级 / 全部，默认到二级，记在本机 */
-(function(){
-  var d=document, KEY='ui.toclv';
-  function $(s,r){return (r||d).querySelector(s)}
-  function $$(s,r){return [].slice.call((r||d).querySelectorAll(s))}
-  function hydrateT1(li){
-    if(!li) return;
-    var tm=li.querySelector(':scope > template.t1pack');
-    if(!tm) return;
-    li.appendChild(tm.content.cloneNode(true));
-    tm.remove();
-  }
-  function setOpen(li, open){
-    if(!li) return;
-    if(open && li.classList.contains('t1')) hydrateT1(li);
-    li.classList.toggle('closed', !open);
-    var g=li.classList.contains('t1')?$('.tg',li):$('.tg2',li);
-    if(g) g.setAttribute('aria-expanded', open?'true':'false');
-  }
-  function applyLevel(lv, persist){
-    var toc=$('#toc'); if(!toc) return;
-    $$('#toc .t1').forEach(function(li){
-      if(lv==='1'){
-        setOpen(li, false);
-      }else{
-        hydrateT1(li);
-        setOpen(li, true);
-        $$('.t2.has', li).forEach(function(t2){ setOpen(t2, lv==='all'); });
-      }
-    });
-    $$('.toclv [data-toclv]').forEach(function(b){
-      var on=b.getAttribute('data-toclv')===lv;
-      b.setAttribute('aria-pressed', on?'true':'false');
-      b.classList.toggle('on', on);
-    });
-    if(persist!==false){
-      try{localStorage.setItem(KEY, lv)}catch(e){}
-    }
-  }
-  function boot(){
-    var toc=$('#toc'); if(!toc) return;
-    var head=$('.tochead', toc); if(!head) return;
-    if($('.toclv', toc)) return;
-    var box=$('#toc .tocbtns');
-    if(!box){ box=d.createElement('span'); box.className='tocbtns'; head.appendChild(box); }
-    box.classList.add('toclv');
-    box.setAttribute('role','group');
-    box.setAttribute('aria-label','目录展开到哪一级');
-    box.innerHTML=
-      '<button type="button" class="btn ghost tocctl" data-toclv="1" title="只显示一级标题">一级</button>'+
-      '<button type="button" class="btn ghost tocctl" data-toclv="2" title="展开到二级标题">二级</button>'+
-      '<button type="button" class="btn ghost tocctl" data-toclv="all" title="展开全部层级">全部</button>';
-    box.addEventListener('click', function(e){
-      var b=e.target.closest('[data-toclv]');
-      if(!b) return;
-      applyLevel(b.getAttribute('data-toclv'), true);
-    });
-    var lv='2';
-    try{ var s=localStorage.getItem(KEY); if(s==='1'||s==='2'||s==='all') lv=s; }catch(e){}
-    applyLevel(lv, false);
-  }
-  if(d.readyState==='loading') d.addEventListener('DOMContentLoaded', function(){ setTimeout(boot,0); });
-  else setTimeout(boot,0);
-  addEventListener('load', function(){ setTimeout(boot,0); });
+  document.addEventListener('click',function(event){
+    var button=event.target.closest('.mx-tabs [data-l="r"]');
+    if(button) warm(button.closest('.mapx'));
+  });
 })();
 
 /* 导航簇：用线型 SVG 替换符号，保持原有按钮与无障碍标签 */

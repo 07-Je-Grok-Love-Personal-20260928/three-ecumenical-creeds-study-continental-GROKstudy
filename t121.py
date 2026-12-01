@@ -247,7 +247,7 @@ def apply(doc, page, version):
     doc = doc.replace("</head>", f'<link rel="stylesheet" href="assets/reading-v32.css?v={version}"></head>', 1)
     # Map switches and directory levels must work when their controls first appear.
     # Map tiles and the Leaflet library still load only when an online source is picked.
-    early_scripts = ("t89", "t91", "t120")
+    early_scripts = ("app", "t89", "t91", "t117", "t120")
     standalone = "".join(f'<script src="assets/{name}.js?v={version}" defer></script>' for name in early_scripts)
     doc = re.sub(r'data-chain="([^"]+)"', lambda match: 'data-chain="' + ",".join(
         name for name in match[1].split(",") if name not in (*early_scripts, "t102")

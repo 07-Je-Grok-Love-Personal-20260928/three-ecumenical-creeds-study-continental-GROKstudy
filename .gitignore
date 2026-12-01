@@ -6,6 +6,3 @@ _shots/
 __pycache__/
 *.secret
 __pycache__/
-
-# Local Netlify folder
-.netlify

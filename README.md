@@ -1,24 +1,16 @@
 # 三大公教会信经 · 欧陆改革宗深读
 
-**版本标签：three-ecumenical-creeds-study-continental-20261201-v32-GROKstudy**（页脚版本 v20261201-32）
+**版本标签：three-ecumenical-creeds-study-continental-20261129-v31-GROKstudy**（页脚版本 v20261129-31）
 
 使徒信经、尼西亚信经、亚他那修信经，以及三项联合信条（比利时信条、海德堡要理问答、多特信经）的中文综合学习网站（欧陆改革宗视角）。原文逐字取自 CCI《赞美手册》中文版；CCI 没有的内容用《中国改革宗教会敬拜手册》2015 版补充，逐字摘引；出处标在页末「关于本页」说明中（tools/verify_pdf.py 核对）。
 
-## 当前版本链接（v32）
+## 当前版本链接（v31）
 - GitHub Pages：https://07-je-grok-love-personal-20260928.github.io/three-ecumenical-creeds-study-continental-GROKstudy/
-- Netlify：https://three-ecumenical-creeds-continental-20261201-v32-grokstudy.netlify.app/
-- Surge：https://three-ecumenical-creeds-continental-20261201-v32-grokstudy.surge.sh/
+- Netlify：https://three-ecumenical-creeds-continental-20261129-v31-grokstudy.netlify.app/
+- Surge：https://three-ecumenical-creeds-continental-20261129-v31-grokstudy.surge.sh/
 - 仓库：https://github.com/07-Je-Grok-Love-Personal-20260928/three-ecumenical-creeds-study-continental-GROKstudy
 
-仓库使用稳定的主题名。Netlify 和 Surge 采用同一款带日期、版本号与 GROKstudy 的域名，缩短后符合域名长度限制。v31 和历次固定发布可从下方版本表恢复。
-
-### v32 更新 · 2026-12-01
-
-- 分级目录统一由一个控制器处理。「本页 / 1级 / 2级 / 3级 / 全部」分别生效。保持章节顺序，可手动展开分支。记忆图支持方向键切换。
-- 主要页面都有一屏图块、完整标题、结构、故事脉络和关键词谱。比较页加入四个历史现场，按地点看文化、史证及认信，再打开当地示意图和可选择来源的地图。20 秒无声字幕短片按需播放。
-- 三篇深读各加一段经文与信条互证的辨析。笔记标记可单看核心、单看难点、显示全部或切换清爽阅读。右下角图标导航为半透明单列，收起时内容横向铺开。
-- 全文与引经出处、PDF 页码及 CCI 导言集中在各页底部的「来源、版本与说明」。三份独立清读版可直接阅读及打印。
-- 运行 \`python -X utf8 build.py\` 重建。仓库已内置 Natural Earth 地图；只有更新底图配置时才需提供 \`NE_DIR\`。构建后的 HTML 和 \`assets/\` 是三个站点的共同发布内容。
+命名：仓库名只含主题（…-GROKstudy，以后不再改名）；Netlify / Surge 域名为“主题-日期-版本-grokstudy”（小写；t91 起后缀改回 grokstudy）。信经站完整主题名加日期与版本后超过 Netlify 的 63 字符上限，故域名使用缩短形 three-ecumenical-creeds-continental-20261129-v31-grokstudy（去掉中间的 study，与 t87 同类处理），Surge 与 Netlify 同名。每个版本一个新域名，旧域名继续在线。
 
 ## 发布（Releases）——随时恢复
 
@@ -26,7 +18,6 @@
 
 | 标签 | 说明 | 链接 |
 |---|---|---|
-| \`v20261201-32\` | 单列导航，可靠的分级目录，五视图记忆图，历史现场与短片，独立清读版及集中页末出处。 | https://github.com/07-Je-Grok-Love-Personal-20260928/three-ecumenical-creeds-study-continental-GROKstudy/releases/tag/v20261201-32 |
 | `v20261129-31` | v31 当前版本（2026-11-29 台北）：与姊妹站同一套修正——缩小并半透明右下角导航，为网格与页末预留安全区，下滚隐藏、上滚或约 1.2 秒静止后再现，目录按钮始终可及。记忆地图增为五版（一屏图块、完整标题、结构、圣约脉络、关键词谱），短标题完整显示、不用省略号。目录将当前或选中的部分置顶展开，其余收至一级，并保留 1级/2级/3级/全部、筛选框与页底站点列表。启动器弹出层改为紧凑单排图标。滚动更顺（content-visibility、可视化懒加载、被动监听）。几何矩阵 16/16、六主题对比度 AA 0 项不及格、svg_overlap 0、verify_exact 513/0。不移动标签 v20261128-30 / v29 / v28 / v27 / v26 / v25 / v25a。域名 three-ecumenical-creeds-continental-20261129-v31-grokstudy。旧站 v30 及更早的域保留为恢复点。 | https://github.com/07-Je-Grok-Love-Personal-20260928/three-ecumenical-creeds-study-continental-GROKstudy/releases/tag/v20261129-31 |
 | `v20261128-30` | v30 当前版本（2026-11-28 台北）：与姊妹站同一套修正——问答卡片改为并排 Q/A 徽章与编号，去掉叠在正文上的「问：」「答：」（CCI 原文仍逐字节保留）。记忆地图标题完整换行显示，不再省略号截断。段落去掉硬换行与行内页码标记，来源与说明收入页末折叠的「关于本页」；页首只留一句内容导语。几何矩阵 16/16、六主题对比度 AA 0 项不及格、svg_overlap 0、verify_exact 513/0。不移动标签 v20261123-29 / v28 / v27 / v26 / v25 / v25a。域名 three-ecumenical-creeds-continental-20261128-v30-grokstudy。旧站 v29 及更早的域保留为恢复点。 | https://github.com/07-Je-Grok-Love-Personal-20260928/three-ecumenical-creeds-study-continental-GROKstudy/releases/tag/v20261128-30 |
 | `v20261123-29` | v29 当前版本（2026-11-23 台北）：与姊妹站同一套修正——顶栏目录图标纳入页签行，抽屉打开时隐藏以免盖住「目录」标题与 ×；层级按钮在最小拖拽宽度换行并避开关闭钮。几何矩阵新增铬件重叠检查。主题与启动器、发丝线沿用。几何矩阵 16/16、六主题对比度 AA 0 项不及格、svg_overlap 0、verify_exact 513/0。不移动标签 v20261122-28 / v27 / v26 / v25 / v25a。域名 three-ecumenical-creeds-continental-20261123-v29-grokstudy。旧站 v28 及更早的域保留为恢复点。 | https://github.com/07-Je-Grok-Love-Personal-20260928/three-ecumenical-creeds-study-continental-GROKstudy/releases/tag/v20261123-29 |

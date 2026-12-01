@@ -333,14 +333,19 @@ def bundle_creeds(ap_pref, ni_pref, at_pref, ap_emos, ni_emos, at_emos, ap_t, ni
         f'<div class="mmap-band" style="--c:#81b29a"><h5>亚他那修信经 <small>教学的信经</small></h5><div class="icm-g icm-fit">{at_tiles("fit")}</div></div>'
         f"</div>"
     )
-    # Apostles' creed storyline is the creed's own order.
-    story = (
-        f'<div class="mmap-bands mmap-story"><div class="mmap-band" style="--c:#5aa9e6">'
-        f"<h5>使徒信经的叙事顺序 <small>从创造到永生</small></h5>"
-        f'<div class="icm-g icm-fit">{tiles(ap_pref, ap_emos, ap_t, "#5aa9e6", "fit")}</div></div></div>'
+    stories = (
+        ("使徒信经", "创造 → 降生与复活 → 教会与永生", "#5aa9e6", tiles(ap_pref, ap_emos, ap_t, "#5aa9e6", "fit")),
+        ("尼西亚信经", "一位父 → 同质的子 → 赐生命的灵 → 复活", "#d4af37", tiles(ni_pref, ni_emos, ni_t, "#d4af37", "fit")),
+        ("亚他那修信经", "一体三位 → 一位二性 → 复活和审判", "#81b29a", at_tiles("fit")),
     )
+    story = '<div class="mmap-bands mmap-story">' + "".join(
+        f'<div class="mmap-band" style="--c:{color}"><h5>{name}<small>{line}</small></h5>'
+        f'<div class="icm-g icm-fit">{items}</div></div>'
+        for name, line, color, items in stories
+    ) + '</div>'
     heat = (
-        f'<div class="mmap-kws">{kws(ap_pref, ap_t, "#5aa9e6")}{kws(ni_pref, ni_t, "#d4af37")}</div>'
+        f'<div class="mmap-kws">{kws(ap_pref, ap_t, "#5aa9e6")}{kws(ni_pref, ni_t, "#d4af37")}'
+        f'{kws(at_pref, at_g, "#81b29a")}</div>'
     )
     views = [
         ("fit", fit),

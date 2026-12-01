@@ -159,7 +159,7 @@ def atlas_story():
             '<p>沿洗礼、会议和教理传授回到信经形成的现场。</p>'
             '<div class="city-rail" role="group" aria-label="按现场切换">' + "".join(controls) + "</div>"
             '<div class="city-scenes">' + "".join(panels) + '</div>'
-            '<details class="city-table"><summary>按年代比较文化区域</summary><table>'
+            '<details class="city-table"><summary>对照年代与文化区域</summary><table>'
             '<thead><tr><th>年代</th><th>地点</th><th>文化条件</th></tr></thead><tbody>' + "".join(rows) + '</tbody></table></details>'
             '<details class="city-video"><summary>播放短片 · 从洗礼到认信</summary>'
             '<video controls playsinline preload="none" data-poster="assets/creed-cities.webp" aria-label="四个历史现场短片" '
@@ -245,6 +245,14 @@ def dock_icon(name):
 
 def apply(doc, page, version):
     doc = doc.replace("</head>", f'<link rel="stylesheet" href="assets/reading-v32.css?v={version}"></head>', 1)
+    # Map switches and directory levels must work when their controls first appear.
+    # Map tiles and the Leaflet library still load only when an online source is picked.
+    early_scripts = ("t89", "t91", "t120")
+    standalone = "".join(f'<script src="assets/{name}.js?v={version}" defer></script>' for name in early_scripts)
+    doc = re.sub(r'data-chain="([^"]+)"', lambda match: 'data-chain="' + ",".join(
+        name for name in match[1].split(",") if name not in (*early_scripts, "t102")
+    ) + '"', doc, count=1)
+    doc = doc.replace('<script src="assets/t97.js', standalone + '<script src="assets/t97.js', 1)
     doc = doc.replace("</body>", f'<script src="assets/reading-v32.js?v={version}" defer></script></body>', 1)
     doc = footer_provenance(doc, page)
     if page in MODULES:

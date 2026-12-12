@@ -3,7 +3,7 @@
 from content import *
 from extra import *
 import html as H
-V = "v20261205-32"
+V = "v20261211-33"
 CUR = {"f": None, "n": 0, "c2": 0}
 PEND = []
 PEND3 = []

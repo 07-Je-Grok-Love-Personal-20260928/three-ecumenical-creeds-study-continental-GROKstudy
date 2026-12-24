@@ -194,3 +194,13 @@ details.refx-gate > summary{
 @media (min-width:1100px){
   body.tochide #tocx{ top: max(96px, calc(8px + 36px + 52px)) !important; }
 }
+
+/* t125b: donut legend 感恩 never mid-word wrap; mmap one-screen tiles; heavy lec lazy */
+.dleg li, .dleg b, .dleg span, .donut-leg li, .donut-leg span, .legend-donut li{
+  white-space:nowrap!important; word-break:keep-all!important; overflow-wrap:normal!important;
+}
+.mmap5 .tile .t, .mmap5 .tile .lab, .icm .t, .mmap .tile .lab{
+  font-size:clamp(8px, 2.1vw, 10px)!important; line-height:1.12; word-break:keep-all;
+}
+.lec-verbatim{ content-visibility:auto; contain-intrinsic-size: 800px; }
+.lec-verbatim .lec-chunk{ content-visibility:auto; contain-intrinsic-size: 240px; }

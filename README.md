@@ -1,22 +1,23 @@
 # 三大公教会信经 · 欧陆改革宗深读
 
-**版本标签：three-ecumenical-creeds-continental-20261211-v33-GROKstudy**（页脚版本 v20261211-33）
+**版本标签：three-ecumenical-creeds-continental-20261211-v34-GROKstudy**（页脚版本 v20261211-34）
 
 使徒信经、尼西亚信经、亚他那修信经的中文多页学习站。
 
-## 当前版本链接（v33）
+## 当前版本链接（v34）
 
 | 部署 | 地址 |
 |---|---|
 | GitHub Pages | https://07-je-grok-love-personal-20260928.github.io/three-ecumenical-creeds-study-continental-GROKstudy/ |
-| Netlify | https://three-ecumenical-creeds-continental-20261211-v33-grokstudy.netlify.app/ |
-| Surge | https://three-ecumenical-creeds-continental-20261211-v33-grokstudy.surge.sh/ |
+| Netlify | https://three-ecumenical-creeds-continental-20261211-v34-grokstudy.netlify.app/ |
+| Surge | https://three-ecumenical-creeds-continental-20261211-v34-grokstudy.surge.sh/ |
 | 代码仓库 | https://github.com/07-Je-Grok-Love-Personal-20260928/three-ecumenical-creeds-study-continental-GROKstudy |
 
 ## 发布（Releases）——随时恢复
 
 | 标签 | 说明 | 链接 |
 |---|---|---|
+| `v20261211-34` | v34（2026-12-12 台北）：同步 t125b——donut 图例防断字、一屏记忆地图字号、重页懒渲染。不移动 v33。域名 three-ecumenical-creeds-continental-20261211-v34-grokstudy。 | https://github.com/07-Je-Grok-Love-Personal-20260928/three-ecumenical-creeds-study-continental-GROKstudy/releases/tag/v20261211-34 |
 | `v20261211-33` | v33 当前版本（2026-12-11 台北）：与姊妹站同步 t124 审查优化（经文弹窗 RCUV 2010、讨论题、12 周记诵计划与自测扩至约 15 题、联合信条全文页关键词、手机地图/表格、参考站折叠、无障碍等）。**刻意不变**：首页首屏不加站点标题。域名 three-ecumenical-creeds-continental-20261211-v33-grokstudy。不移动标签 v20261205-32 及更早。 | https://github.com/07-Je-Grok-Love-Personal-20260928/three-ecumenical-creeds-study-continental-GROKstudy/releases/tag/v20261211-33 |
 
 | `v20261205-32` | v32 当前版本（2026-12-05 台北）：与姊妹站同一套修正——页首导语等移到页末「关于本页」；正文中的说明性/元注释删除，必要出处收入页末关于块；主栏横向铺满；问答徽章一行排列、无悬挂缩进；经文参考标签缩小紧排。几何矩阵 16/16、六主题对比度 AA 0 项不及格、svg_overlap 0、verify_exact 513/0、正文说明性注释扫描 0。不移动标签 v20261129-31 / v30 / v29 / v28 / v27 / v26 / v25 / v25a。域名 three-ecumenical-creeds-continental-20261205-v32-grokstudy。旧站 v31 及更早的域保留为恢复点。 | https://github.com/07-Je-Grok-Love-Personal-20260928/three-ecumenical-creeds-study-continental-GROKstudy/releases/tag/v20261205-32 |

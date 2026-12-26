@@ -1,22 +1,23 @@
 # 三大公教会信经 · 欧陆改革宗深读
 
-**版本标签：three-ecumenical-creeds-continental-20261211-v34-GROKstudy**（页脚版本 v20261211-34）
+**版本标签：three-ecumenical-creeds-continental-20261226-v35-GROKstudy**（页脚版本 v20261226-35）
 
 使徒信经、尼西亚信经、亚他那修信经的中文多页学习站。
 
-## 当前版本链接（v34）
+## 当前版本链接（v35）
 
 | 部署 | 地址 |
 |---|---|
 | GitHub Pages | https://07-je-grok-love-personal-20260928.github.io/three-ecumenical-creeds-study-continental-GROKstudy/ |
-| Netlify | https://three-ecumenical-creeds-continental-20261211-v34-grokstudy.netlify.app/ |
-| Surge | https://three-ecumenical-creeds-continental-20261211-v34-grokstudy.surge.sh/ |
+| Netlify | https://three-ecumenical-creeds-continental-20261226-v35-grokstudy.netlify.app/ |
+| Surge | https://three-ecumenical-creeds-continental-20261226-v35-grokstudy.surge.sh/ |
 | 代码仓库 | https://github.com/07-Je-Grok-Love-Personal-20260928/three-ecumenical-creeds-study-continental-GROKstudy |
 
 ## 发布（Releases）——随时恢复
 
 | 标签 | 说明 | 链接 |
 |---|---|---|
+| `v20261226-35` | v35（2026-12-26 北京时间）：参照整本圣经研读站重构全站分组编号顶栏（①–⑤ + 1.1/2.1…）与同步侧栏目录；原圣经页升为首页 `index.html`（标题「圣经」，去除「全本圣经」），原首页移至倒数第二项 `guide.html`；全站清除正文冗余括号与时间线来源徽章/图例；重构 `.dps/details.dp/.dpr` 分色卡片排版；补齐 66 卷和合本修订版 2010（RCUV）数据并全站接入 566 处可点击经文弹窗（二次点击关闭）；新增 `topics.html` 三一与基督论专题与 5 模式记忆导图；性能优化。CCI verify_exact 513/0，svg_overlap 0，多端多主题 0 溢出。域名 three-ecumenical-creeds-continental-20261226-v35-grokstudy。 | https://github.com/07-Je-Grok-Love-Personal-20260928/three-ecumenical-creeds-study-continental-GROKstudy/releases/tag/v20261226-35 |
 | `v20261211-34` | v34（2026-12-12 台北）：同步 t125b——donut 图例防断字、一屏记忆地图字号、重页懒渲染。不移动 v33。域名 three-ecumenical-creeds-continental-20261211-v34-grokstudy。 | https://github.com/07-Je-Grok-Love-Personal-20260928/three-ecumenical-creeds-study-continental-GROKstudy/releases/tag/v20261211-34 |
 | `v20261211-33` | v33 当前版本（2026-12-11 台北）：与姊妹站同步 t124 审查优化（经文弹窗 RCUV 2010、讨论题、12 周记诵计划与自测扩至约 15 题、联合信条全文页关键词、手机地图/表格、参考站折叠、无障碍等）。**刻意不变**：首页首屏不加站点标题。域名 three-ecumenical-creeds-continental-20261211-v33-grokstudy。不移动标签 v20261205-32 及更早。 | https://github.com/07-Je-Grok-Love-Personal-20260928/three-ecumenical-creeds-study-continental-GROKstudy/releases/tag/v20261211-33 |
 

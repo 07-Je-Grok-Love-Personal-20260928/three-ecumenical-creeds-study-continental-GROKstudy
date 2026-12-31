@@ -1,22 +1,23 @@
 # 三大公教会信经 · 欧陆改革宗深读
 
-**版本标签：three-ecumenical-creeds-continental-20261231-v38-GROKstudy**（页脚版本 v20261231-38）
+**版本标签：three-ecumenical-creeds-continental-20261231-v39-GROKstudy**（页脚版本 v20261231-39）
 
 使徒信经、尼西亚信经、亚他那修信经的中文多页学习站。
 
-## 当前版本链接（v38）
+## 当前版本链接（v39）
 
 | 部署 | 地址 |
 |---|---|
 | GitHub Pages | https://07-je-grok-love-personal-20260928.github.io/three-ecumenical-creeds-study-continental-GROKstudy/ |
-| Netlify | https://three-ecumenical-creeds-continental-20261231-v38-grokstudy.netlify.app/ |
-| Surge | https://three-ecumenical-creeds-continental-20261231-v38-grokstudy.surge.sh/ |
+| Netlify | https://three-ecumenical-creeds-continental-20261231-v39-grokstudy.netlify.app/ |
+| Surge | https://three-ecumenical-creeds-continental-20261231-v39-grokstudy.surge.sh/ |
 | 代码仓库 | https://github.com/07-Je-Grok-Love-Personal-20260928/three-ecumenical-creeds-study-continental-GROKstudy |
 
 ## 发布（Releases）——随时恢复
 
 | 标签 | 说明 | 链接 |
 |---|---|---|
+| `v20261231-39` | v39（2026-12-31）：修复左侧目录 `.t2` 等条目在 WebKit/窄栏下被压成单字竖排的问题；重构全站图标记忆地图（`.mmap`）在宽屏下为上下竖向堆叠全宽铺满；将顶栏「① 信经」下拉菜单从 1 项扩充为 4 个实用二级条目（1.1 使徒信经、1.2 尼西亚信经、1.3 亚他那修信经、1.4 三大信经总览与导言），全站 6 大分组均含 2–5 项。CCI verify_exact 513/0，全站 9,261 链 0 断链，svg_overlap 0，六档宽度 0 溢出。域名 three-ecumenical-creeds-continental-20261231-v39-grokstudy。 | https://github.com/07-Je-Grok-Love-Personal-20260928/three-ecumenical-creeds-study-continental-GROKstudy/releases/tag/v20261231-39 |
 | `v20261231-38` | v38（2026-12-31）：全面同步更新全站侧栏目录与页面标题序号（1.1–6.2，清除旧章号与（CCI））；删除侧栏已读对勾图标；右下角两点竖排目录按钮改为纯图标并把重点笔记开关移入右上角主题面板；全面清除全站残余 Q/A 字母徽章与内联来源标签；主题②「圣经」扩充为 4 个二级标题（救赎历史主线、旧新约合一、唯独圣经与信经、核心经卷索引）并接入和合本修订版 2010 弹窗；清除双圆点与多余左右留白实现自然横向铺满；全面升级全站四层细腻重点记忆笔记（去除刺眼红色波浪线）；重设计右上角极简 SVG 主题按钮与 21 套主题双列色块弹窗并润色配色。CCI verify_exact 513/0，全站 9,201 链 0 断链，svg_overlap 0，六档宽度 0 溢出。域名 three-ecumenical-creeds-continental-20261231-v38-grokstudy。 | https://github.com/07-Je-Grok-Love-Personal-20260928/three-ecumenical-creeds-study-continental-GROKstudy/releases/tag/v20261231-38 |
 | `v20261230-37` | v37（2026-12-30）：修好手机端左侧目录关闭按钮、遮罩点击关闭与点链自动隐藏；右下角独立目录按钮并入半透明两点按钮且展开改为竖排列表；首页直达「① 信经」三大公教会信经核心原文并清掉顶栏多余站点/版本文字（移入来源与版本说明）；重排①信经–⑥指南六大主题顺序；原文页「导言与结构」移至页底、删除所有 Q/A 字母徽章与冗余标题序号、为信经与问答新增可一键显隐的四层彩色重点记忆笔记；清除全站正文内联来源括号；新增 content-visibility 懒渲染并停用旧版滚动碰撞扫描提升流畅度。CCI verify_exact 513/0，全站 9,156 链接 0 断链，svg_overlap 0，六档宽度 0 溢出。域名 three-ecumenical-creeds-continental-20261230-v37-grokstudy。 | https://github.com/07-Je-Grok-Love-Personal-20260928/three-ecumenical-creeds-study-continental-GROKstudy/releases/tag/v20261230-37 |
 | `v20261228-36` | v36（2026-12-28 北京时间）：恢复深夜星空默认主题，并恢复历代配色及右下角主题菜单；顶栏分组下拉挂到页面根层，点击展开，再次点击、点外部或 Esc 关闭；恢复右下角半透明两点快捷导航；修正恢复的浅色主题标签对比度。保留分组编号导航、首页「圣经」、正文清理、卡片、RCUV 2010 经文弹窗与专题。CCI verify_exact 513/0。域名 three-ecumenical-creeds-continental-20261228-v36-grokstudy。 | https://github.com/07-Je-Grok-Love-Personal-20260928/three-ecumenical-creeds-study-continental-GROKstudy/releases/tag/v20261228-36 |

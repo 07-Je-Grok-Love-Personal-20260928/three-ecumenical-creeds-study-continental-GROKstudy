@@ -15,10 +15,12 @@ command = "echo 'static site — no build'"
 [build.environment]
 
 [build.processing]
+skip_processing = true
 
 [build.processing.css]
 
 [build.processing.html]
+pretty_urls = false
 
 [build.processing.images]
 
@@ -52,3 +54,9 @@ for = "/assets/*"
 
 [headers.values]
 Cache-Control = "public, max-age=60, must-revalidate"
+
+[[headers]]
+for = "/*.html"
+
+[headers.values]
+Cache-Control = "public, max-age=0, must-revalidate"

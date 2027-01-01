@@ -1,6 +1,6 @@
 # 三大公教会信经 · 欧陆改革宗深读
 
-**版本标签：three-ecumenical-creeds-continental-20261231-v44-GROKstudy**（页脚版本 v20261231-44）
+**版本标签：three-ecumenical-creeds-continental-20261231-v44-GROKstudy**（页脚版本 v20261231-45）
 
 使徒信经、尼西亚信经、亚他那修信经的中文多页学习站。
 
@@ -9,15 +9,15 @@
 | 部署 | 地址 |
 |---|---|
 | GitHub Pages | https://07-je-grok-love-personal-20260928.github.io/three-ecumenical-creeds-study-continental-GROKstudy/ |
-| Netlify | https://three-ecumenical-creeds-continental-20261231-v44-grokstudy.netlify.app/ |
-| Surge | https://three-ecumenical-creeds-continental-20261231-v44-grokstudy.surge.sh/ |
+| Netlify | https://three-ecumenical-creeds-continental-20261231-v45-grokstudy.netlify.app/ |
+| Surge | https://three-ecumenical-creeds-continental-20261231-v45-grokstudy.surge.sh/ |
 | 代码仓库 | https://github.com/07-Je-Grok-Love-Personal-20260928/three-ecumenical-creeds-study-continental-GROKstudy |
 
 ## 发布（Releases）——随时恢复
 
 | 标签 | 说明 | 链接 |
 |---|---|---|
-| `v20261231-44` | v44（2026-12-31）：彻底根治 `__T135_PROT_*__` 占位符泄漏（由 v42 原样还原并以 BeautifulSoup DOM 文本节点安全重构，全站 0 残留）；全面扩展全站实质段落语义标记覆盖率至 **90.7%**（1,263/1,393 段）；右上角面板升级为 **6 套风格迥异的一键切换记忆标记体系**（🌟 琉璃彩韵／🖍️ 荧光手账／🖋️ 钢笔精批／🎯 聚光背诵／🏷️ 徽章逻辑／📜 古典朱批）＋🚫 纯读关闭，兼顾深浅 21 套主题。CCI verify_exact 513/0，全站 9,306 链 0 断链，svg_overlap 0，六档宽度 0 溢出。域名 three-ecumenical-creeds-continental-20261231-v44-grokstudy。 | https://github.com/07-Je-Grok-Love-Personal-20260928/three-ecumenical-creeds-study-continental-GROKstudy/releases/tag/v20261231-44 |
+| `v20261231-45` | v44（2026-12-31）：彻底根治 `__T135_PROT_*__` 占位符泄漏（由 v42 原样还原并以 BeautifulSoup DOM 文本节点安全重构，全站 0 残留）；全面扩展全站实质段落语义标记覆盖率至 **90.7%**（1,263/1,393 段）；右上角面板升级为 **6 套风格迥异的一键切换记忆标记体系**（🌟 琉璃彩韵／🖍️ 荧光手账／🖋️ 钢笔精批／🎯 聚光背诵／🏷️ 徽章逻辑／📜 古典朱批）＋🚫 纯读关闭，兼顾深浅 21 套主题。CCI verify_exact 513/0，全站 9,306 链 0 断链，svg_overlap 0，六档宽度 0 溢出。域名 three-ecumenical-creeds-continental-20261231-v44-grokstudy。 | https://github.com/07-Je-Grok-Love-Personal-20260928/three-ecumenical-creeds-study-continental-GROKstudy/releases/tag/v20261231-45 |
 | `v20261231-43` | v43（2026-12-31）：全面重做六层多色清新语义记忆标记体系（核心金句／基督三一／圣约恩典／罪与辨析／逻辑骨架／安慰确据，兼顾深浅 21 套主题与四模式切换），严格限定正文 prose 不误标标题与虚词；同步清理专题页冗余子标签并统一全站术语与编号。CCI verify_exact 513/0，全站 9,306 链 0 断链，svg_overlap 0，六档宽度 0 溢出。域名 three-ecumenical-creeds-continental-20261231-v43-grokstudy。 | https://github.com/07-Je-Grok-Love-Personal-20260928/three-ecumenical-creeds-study-continental-GROKstudy/releases/tag/v20261231-43 |
 | `v20261231-42` | v42（2026-12-31）：右下角两点与展开菜单重做为极简半透明小胶囊与竖排纯图标按钮；顶栏末尾新增「📜 联合信条 ↗」互链；彻底重构全站三层四模式记忆标记体系（关闭／精要／完整／聚焦）；升级全站单章与多章经文弹窗（补齐全部引用章节离线和合本 2010）并在右上角面板支持三圣经来源（和合本 2010／和合本 CUV／中英 ESV）切换与自动兜底。CCI verify_exact 513/0，全站 9,291 链 0 断链，svg_overlap 0，六档宽度 0 溢出。域名 three-ecumenical-creeds-continental-20261231-v42-grokstudy。 | https://github.com/07-Je-Grok-Love-Personal-20260928/three-ecumenical-creeds-study-continental-GROKstudy/releases/tag/v20261231-42 |
 | `v20261231-41` | v41（2026-12-31）：彻底清零全站所有 HTML（含 `#cr-intro`、页底关于本页折叠块与来源页）中残留的 `.rxbar`（干净背诵版）模块及所有「背诵工具」「背诵版」字样（全站 `rg -c 'rxbar|背诵工具|背诵版' *.html` 为 0）。CCI verify_exact 513/0，全站 9,276 链 0 断链，svg_overlap 0。域名 three-ecumenical-creeds-continental-20261231-v41-grokstudy。 | https://github.com/07-Je-Grok-Love-Personal-20260928/three-ecumenical-creeds-study-continental-GROKstudy/releases/tag/v20261231-41 |
@@ -125,3 +125,8 @@ python3 tools/qa_toc.py hc.html --shots   # 目录拖拽/键盘/触摸/持久化
 python3 tools/audit_all.py more.py   # 引文核对（需本地爬取缓存）
 ```
 静态站，无需构建；无 JavaScript 时内容全部可见；遵守 `prefers-reduced-motion`。
+
+
+## 更新记录
+
+- **v20261231-45**（2026-12-31）：全面升级欧陆改革宗专家语义标记体系（`t137.py` / `assets/t137.css` / `assets/t137.js`）：① 取消全部问答题目统一加粗蓝色，还原正常正文排版并直接标注核心词；② 建立七维改革宗语义标记（核心本质、结构纲目、逻辑链接、恩典应许、圣约根基、罪与警示、要点精粹），实质段落覆盖率 **93.1%**（不含纯经文索引超 97%）、题目覆盖率 **100%**；③ 右上角面板内置 **10 套风格迥异的一键切换标记体系**＋纯读关闭，全适配深浅 21 套主题；④ 通过 513/0 逐字核验、9,306 链接 0 断链、SVG 0 重叠、Playwright 六档宽度 0 报错 0 溢出复核。

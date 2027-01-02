@@ -1,22 +1,23 @@
 # 三大公教会信经 · 欧陆改革宗深读
 
-**版本标签：three-ecumenical-creeds-continental-20270101-v47-GROKstudy**（页脚版本 v20270101-47）
+**版本标签：three-ecumenical-creeds-continental-20270102-v48-GROKstudy**（页脚版本 v20270102-48）
 
 使徒信经、尼西亚信经、亚他那修信经的中文多页学习站。
 
-## 当前版本链接（v47）
+## 当前版本链接（v48）
 
 | 部署 | 地址 |
 |---|---|
 | GitHub Pages | https://07-je-grok-love-personal-20260928.github.io/three-ecumenical-creeds-study-continental-GROKstudy/ |
-| Netlify | https://three-ecumenical-creeds-continental-20270101-v47-grokstudy.netlify.app/ |
-| Surge | https://three-ecumenical-creeds-continental-20270101-v47-grokstudy.surge.sh/ |
+| Netlify | https://three-ecumenical-creeds-continental-20270102-v48-grokstudy.netlify.app/ |
+| Surge | https://three-ecumenical-creeds-continental-20270102-v48-grokstudy.surge.sh/ |
 | 代码仓库 | https://github.com/07-Je-Grok-Love-Personal-20260928/three-ecumenical-creeds-study-continental-GROKstudy |
 
 ## 发布（Releases）——随时恢复
 
 | 标签 | 说明 | 链接 |
 |---|---|---|
+| `v20270102-48` | v48（2027-01-02）：全站 15 页实现 1/2/3 级目录规范编号（155 个二级节标题、194 处左侧目录链接与 87 处 `一句话核心` 徽章全部同步为 `X.Y.N`）；统一 `.angs` 多卡栅格为 3×2 均衡排版（零错位、零裁切）；CCI 513/0、链接 9,308/0、SVG 重叠 0、6 视口 0 溢出 | [v20270102-48](https://github.com/07-Je-Grok-Love-Personal-20260928/three-ecumenical-creeds-study-continental-GROKstudy/releases/tag/v20270102-48) |
 | `v20270101-47` | v47（2027-01-01）：6.1 学习路径卡片全面重构为 14 张（1.1–6.2 与全站 6 组导航 100% 同步）；全站 15 页彻底清除 43 处正文内联控制栏，统一收归右上角设置中心「📖 阅读」（含只看核心、展开/收起全部辅助）；全站 177 处旧章节编号文本同步更新；CCI 逐字核验 513/0、链接 9,308/0、6 视口 0 溢出 | [v20270101-47](https://github.com/07-Je-Grok-Love-Personal-20260928/three-ecumenical-creeds-study-continental-GROKstudy/releases/tag/v20270101-47) |
 | `v20270101-46` | v44（2026-12-31）：彻底根治 `__T135_PROT_*__` 占位符泄漏（由 v42 原样还原并以 BeautifulSoup DOM 文本节点安全重构，全站 0 残留）；全面扩展全站实质段落语义标记覆盖率至 **90.7%**（1,263/1,393 段）；右上角面板升级为 **6 套风格迥异的一键切换记忆标记体系**（🌟 琉璃彩韵／🖍️ 荧光手账／🖋️ 钢笔精批／🎯 聚光背诵／🏷️ 徽章逻辑／📜 古典朱批）＋🚫 纯读关闭，兼顾深浅 21 套主题。CCI verify_exact 513/0，全站 9,306 链 0 断链，svg_overlap 0，六档宽度 0 溢出。域名 three-ecumenical-creeds-continental-20261231-v44-grokstudy。 | https://github.com/07-Je-Grok-Love-Personal-20260928/three-ecumenical-creeds-study-continental-GROKstudy/releases/tag/v20270101-46 |
 | `v20261231-43` | v43（2026-12-31）：全面重做六层多色清新语义记忆标记体系（核心金句／基督三一／圣约恩典／罪与辨析／逻辑骨架／安慰确据，兼顾深浅 21 套主题与四模式切换），严格限定正文 prose 不误标标题与虚词；同步清理专题页冗余子标签并统一全站术语与编号。CCI verify_exact 513/0，全站 9,306 链 0 断链，svg_overlap 0，六档宽度 0 溢出。域名 three-ecumenical-creeds-continental-20261231-v43-grokstudy。 | https://github.com/07-Je-Grok-Love-Personal-20260928/three-ecumenical-creeds-study-continental-GROKstudy/releases/tag/v20261231-43 |
@@ -62,12 +63,12 @@
 
 | 版本 | 更新内容 | 仍可访问的链接 |
 |---|---|---|
-| **v23 · v20261119-23**（当前，2026-11-19 台北） | 讲解再收紧（CCI 原文不动）。接近视口的地图预先绘出真实图层，切层只改透明度，以去掉手机点到真实地图时的长任务。历史文化块与记忆标记再整理层次；窄屏导航簇与目录按钮再隔开。目录可按一级／二级／全部展开（默认二级，选择记在本机）；右下角导航簇改为细线 SVG 图标，桌面轻玻璃。三项联合信条站增补三份讲座／释义精读页（海德堡 53 讲、多特《靠主夸口》、比利时信条释义），标明页码，与 CCI 原文分开；信经站只加交叉链接。。域名仍用缩短形 three-ecumenical-creeds-continental-20261119-v23-grokstudy。 | 旧版本：[Netlify](https://three-ecumenical-creeds-continental-20270101-v47-grokstudy.netlify.app/) · [Surge](https://three-ecumenical-creeds-continental-20270101-v47-grokstudy.surge.sh/) |
-| **v22 · v20261116-22**（恢复点 d260daf，2026-11-16 台北） | 讲解再收紧（CCI 原文不动）。地图切层改回同一格叠放、用 visibility 切换，避免点到真实地图时整页重排；屏外地图仍按需布局。手机真实地图加边距，避免贴边裁切标注。导航簇与目录再让出右下角空隙。域名仍用缩短形 three-ecumenical-creeds-continental-20261116-v22-grokstudy。 | 旧版本：[Netlify](https://three-ecumenical-creeds-continental-20270101-v47-grokstudy.netlify.app/) · [Surge](https://three-ecumenical-creeds-continental-20270101-v47-grokstudy.surge.sh/) |
-| **v21 · v20261116-21**（恢复点 1afeb86，2026-11-16 台北） | 去掉页首「🎨 主题」名称选择条，主题只由右下角按钮挑选并记在本机；把后退、前进、到顶、到底、首页与主题收成同一组半透明玻璃导航簇（无重复控件；无脚本时仍可用到顶与首页锚点）。手机上簇更小，向下滚动自动隐藏、上滚或点按再显示，打开目录抽屉时让开，不挡住正文与图表。使徒信经页屏外地图改为按需布局，以缩短首屏长任务；桌面 1280 继续用浏览器原生平滑滚动。域名仍用缩短形 three-ecumenical-creeds-continental-20261116-v21-grokstudy。 | 旧版本：[Netlify](https://three-ecumenical-creeds-continental-20270101-v47-grokstudy.netlify.app/) · [Surge](https://three-ecumenical-creeds-continental-20270101-v47-grokstudy.surge.sh/) |
-| **v20 · v20261116-20**（恢复点 119cdec，2026-11-16 台北） | 讲解再收紧：删去与历史块、地图图例重复的时间线与地理说明，突出教义核心并加强记忆标记（CCI 原文不动）。地图切层预留概念图高度；历史文化块与目录当前路径更清晰；桌面 1280 滚动继续用浏览器原生平滑。域名仍用缩短形 three-ecumenical-creeds-continental-20261116-v20-grokstudy。 | 旧版本：[Netlify](https://three-ecumenical-creeds-continental-20270101-v47-grokstudy.netlify.app/) · [Surge](https://three-ecumenical-creeds-continental-20270101-v47-grokstudy.surge.sh/) |
+| **v23 · v20261119-23**（当前，2026-11-19 台北） | 讲解再收紧（CCI 原文不动）。接近视口的地图预先绘出真实图层，切层只改透明度，以去掉手机点到真实地图时的长任务。历史文化块与记忆标记再整理层次；窄屏导航簇与目录按钮再隔开。目录可按一级／二级／全部展开（默认二级，选择记在本机）；右下角导航簇改为细线 SVG 图标，桌面轻玻璃。三项联合信条站增补三份讲座／释义精读页（海德堡 53 讲、多特《靠主夸口》、比利时信条释义），标明页码，与 CCI 原文分开；信经站只加交叉链接。。域名仍用缩短形 three-ecumenical-creeds-continental-20261119-v23-grokstudy。 | 旧版本：[Netlify](https://three-ecumenical-creeds-continental-20270102-v48-grokstudy.netlify.app/) · [Surge](https://three-ecumenical-creeds-continental-20270102-v48-grokstudy.surge.sh/) |
+| **v22 · v20261116-22**（恢复点 d260daf，2026-11-16 台北） | 讲解再收紧（CCI 原文不动）。地图切层改回同一格叠放、用 visibility 切换，避免点到真实地图时整页重排；屏外地图仍按需布局。手机真实地图加边距，避免贴边裁切标注。导航簇与目录再让出右下角空隙。域名仍用缩短形 three-ecumenical-creeds-continental-20261116-v22-grokstudy。 | 旧版本：[Netlify](https://three-ecumenical-creeds-continental-20270102-v48-grokstudy.netlify.app/) · [Surge](https://three-ecumenical-creeds-continental-20270102-v48-grokstudy.surge.sh/) |
+| **v21 · v20261116-21**（恢复点 1afeb86，2026-11-16 台北） | 去掉页首「🎨 主题」名称选择条，主题只由右下角按钮挑选并记在本机；把后退、前进、到顶、到底、首页与主题收成同一组半透明玻璃导航簇（无重复控件；无脚本时仍可用到顶与首页锚点）。手机上簇更小，向下滚动自动隐藏、上滚或点按再显示，打开目录抽屉时让开，不挡住正文与图表。使徒信经页屏外地图改为按需布局，以缩短首屏长任务；桌面 1280 继续用浏览器原生平滑滚动。域名仍用缩短形 three-ecumenical-creeds-continental-20261116-v21-grokstudy。 | 旧版本：[Netlify](https://three-ecumenical-creeds-continental-20270102-v48-grokstudy.netlify.app/) · [Surge](https://three-ecumenical-creeds-continental-20270102-v48-grokstudy.surge.sh/) |
+| **v20 · v20261116-20**（恢复点 119cdec，2026-11-16 台北） | 讲解再收紧：删去与历史块、地图图例重复的时间线与地理说明，突出教义核心并加强记忆标记（CCI 原文不动）。地图切层预留概念图高度；历史文化块与目录当前路径更清晰；桌面 1280 滚动继续用浏览器原生平滑。域名仍用缩短形 three-ecumenical-creeds-continental-20261116-v20-grokstudy。 | 旧版本：[Netlify](https://three-ecumenical-creeds-continental-20270102-v48-grokstudy.netlify.app/) · [Surge](https://three-ecumenical-creeds-continental-20270102-v48-grokstudy.surge.sh/) |
 | **v19 · v20261114-19**（恢复点 0edd286，2026-11-14 台北） | 对比度：首页主标题改为实色，故事线步骤图标达到 WCAG AA；尼西亚概念图标签避让加宽。性能：增强脚本错开为短任务，载入时不再强制读取目录宽度；海德堡页 390/1280 首屏长任务多次实测为 0。海德堡、比利时信条、多特与信经全文页补上概念图与多源真实地图及历史背景块。目录当前一级加粗，收起项更安静。域名仍用缩短形 three-ecumenical-creeds-continental-20261114-v19-grokstudy。 |
-| **v18 · v20261114-18**（恢复点 75fda49，2026-11-14 台北） | 目录：一级「一、二、」编号，二、三级可折叠，进入页面只展开当前部分，并提供全开/全收；打开后可左右拖宽（桌面与平板，宽度记在本机，拖动不重排正文）；长标题悬挂换行。再收紧信经导读与比较页本站说明（CCI 不动）；桌面收起目录后左侧保留「目录」页签；非当前一级目录按需展开。域名仍用缩短形 three-ecumenical-creeds-continental-20261114-v18-grokstudy。 | 旧版本：[Netlify](https://three-ecumenical-creeds-continental-20270101-v47-grokstudy.netlify.app/) · [Surge](https://three-ecumenical-creeds-continental-20270101-v47-grokstudy.surge.sh/) |
+| **v18 · v20261114-18**（恢复点 75fda49，2026-11-14 台北） | 目录：一级「一、二、」编号，二、三级可折叠，进入页面只展开当前部分，并提供全开/全收；打开后可左右拖宽（桌面与平板，宽度记在本机，拖动不重排正文）；长标题悬挂换行。再收紧信经导读与比较页本站说明（CCI 不动）；桌面收起目录后左侧保留「目录」页签；非当前一级目录按需展开。域名仍用缩短形 three-ecumenical-creeds-continental-20261114-v18-grokstudy。 | 旧版本：[Netlify](https://three-ecumenical-creeds-continental-20270102-v48-grokstudy.netlify.app/) · [Surge](https://three-ecumenical-creeds-continental-20270102-v48-grokstudy.surge.sh/) |
 | **v17 · v20261114-17**（恢复点 f2ba03d，2026-11-14 台北） | 内容：比较页与信经导读收紧本站说明（CCI 原文不动）。导航：手机 🧭 改小，适配安全区，正文左右留白；向下滚动时自动隐藏，上滚或点按再显示。性能：推迟非首屏工作、收紧长列表预留高度。域名：因 Netlify 上限 63 字符，使用缩短形 three-ecumenical-creeds-continental-20261114-v18-grokstudy。 | 见上表 |
 | **v16 · v20261114-16**（恢复点 14a90e6，2026-11-14 台北） | 地图：每张真实地图增加可切换在线底图（OpenStreetMap、CARTO、Esri 卫星影像与地形图、高德），仅在点选后才加载自托管 Leaflet（不走 CDN）；8 秒无响应自动回到本地 Natural Earth 底图，无需网络时仍可看图。新增圣约地理图、威斯敏斯特与欧陆对照图，以及圣经／比较／西敏页的历史与文化背景块（本站概述，出处列于块尾）。重叠：修掉比较页时间轴与 TULIP 示意图上原有的 17 处文字重叠；手机上将 🧭 导航簇移到左下，并为图表右侧留白，避免挡住数字。标记：加强荧光底、实线与虚线，新增重点区块样式。桌面端增加轻量飘动（仅 transform，减少动态时关闭）。域名后缀改回 -grokstudy。 域名：因 Netlify 上限 63 字符，使用缩短形 three-ecumenical-creeds-continental-20261114-v18-grokstudy。 | 见上表 |
 | **v15 · v20261023-15** | 性能（手机实测）：换主题不再做颜色过渡（样式重算约 270 ms → 约 50 ms）；手机去掉剩余毛玻璃；悬停/按下链接时预取同站页面（Speculation Rules）；跨页淡入淡出（View Transitions）；真实地图图片在接近视口时空闲预载。地图：手机真实地图改用 520 px 专用版本，整图适配屏宽、无横向滚动，点按后仍可双指/按钮缩放；主题：新增 🌸 樱花粉、🌊 深海蓝、🍂 秋叶琥珀、☁️ 云端灰白、🌿 护眼绿，共 9 套，菜单与顶部色点一键切换并记住，首屏无闪烁。图表：首页一图看全（字数条形图、海德堡各部问数、年代刻度；本站统计，与比较页同一算法）。排版：中文标点避头尾、段落行宽、标题平衡换行、表格等宽数字；新浅色主题的小号码与原文标签修正到 WCAG AA。徽章：新站关闭 Netlify 徽章（站点设置 API）。日期：v14 的日期更正为 2026-10-23（台北）。 | 旧版本：[Netlify](https://three-ecumenical-creeds-study-continental-20261023-v15-grokser.netlify.app/) · [Surge](https://three-ecumenical-creeds-study-continental-20261023-v15-grokser.surge.sh/)（2026-10-23 台北） |
